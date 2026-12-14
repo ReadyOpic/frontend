@@ -1,0 +1,45 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 로그인 화면 (모바일 우선)
+
+.login-hero {
+  margin-top: 22vh;
+  text-align: center;
+
+  h1 { font-size: 2.25rem; margin-bottom: 0.75rem; }
+  p { color: var(--muted); line-height: 1.6; word-break: keep-all; }
+
+  .error { color: var(--danger); }
+
+  @include tablet {
+    margin-top: 26vh;
+
+    h1 { font-size: 2.75rem; }
+  }
+}
+
+.google-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 20rem;
+  margin-top: 2rem;
+  font-weight: 600;
+
+  @include tablet { width: auto; min-width: 18rem; }
+}
+
+.google-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.875rem;
+}

@@ -1,0 +1,28 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 시험 중 문제마다 보여주는 피드백 (모바일 우선)
+
+.instant-feedback {
+  @include card-box;
+  margin-top: 1.25rem;
+  padding: 1rem 1rem 0;
+
+  @include tablet { margin-top: 1.5rem; padding: 1.25rem 1.5rem 0; }
+}
+
+.instant-feedback-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 0 2rem;
+  text-align: center;
+  word-break: keep-all;
+}
+
+// 내 녹음 듣기 버튼: 피드백 위 오른쪽
+.instant-feedback-play {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}

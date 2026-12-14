@@ -1,0 +1,35 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 초보자 모드 예시 답안 (모바일 우선)
+
+.sample-answer {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  margin-top: 1rem;
+  text-align: left;
+
+  @include tablet { padding: 1.125rem 1.25rem; }
+}
+
+.sample-head {
+  @include flex-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+
+  h4 { font-size: 0.875rem; color: var(--primary-dark); }
+}
+
+.sample-text {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+
+  @include tablet { font-size: 1.0625rem; }
+}
+
+.pause-mark { color: var(--primary); font-weight: 700; white-space: pre; }
+
+.sample-hint { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--muted); }

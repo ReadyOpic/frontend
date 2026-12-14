@@ -1,0 +1,82 @@
+@use '_theme.scss' as *;
+
+// 색상·글꼴 변수와 기본 스타일, 여러 화면이 같이 쓰는 클래스 (모바일 우선)
+
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #1d2030;
+  --muted: #7a7f95;
+  --primary: #3b5bdb;
+  --primary-dark: #2f49b5;
+  --primary-soft: #edf0ff;
+  --danger: #e03131;
+  --border: #e2e5ef;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+// 초보자 모드: 화면 색을 연두색으로 바꾼다 (.page에 beginner 클래스를 붙인다)
+.beginner {
+  --primary: #4c9a2a;
+  --primary-dark: #3d7e20;
+  --primary-soft: #eaf6e0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, h4 { margin: 0; }
+button { -webkit-tap-highlight-color: transparent; }
+
+// 화면 틀: 폰에서는 좌우 여백을 줄이고, 아래 고정 버튼에 가리지 않게 아래 여백을 둔다
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem safe-bottom(8.5rem);
+  position: relative;
+
+  @include tablet {
+    padding: 2rem 1.5rem safe-bottom(8.75rem);
+  }
+
+  @include desktop {
+    padding-top: 3rem;
+  }
+
+  &.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+.error { color: var(--danger); }
+.muted { color: var(--muted); }
+.pre { white-space: pre-wrap; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+
+.question-text {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 1rem 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  @include tablet { font-size: 1.375rem; }
+  @include desktop { font-size: 1.5rem; }
+
+  &.small {
+    font-size: 1rem;
+    margin: 0.5rem 0 0;
+
+    @include tablet { font-size: 1.0625rem; }
+  }
+}

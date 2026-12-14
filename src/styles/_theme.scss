@@ -1,0 +1,39 @@
+// 여러 SCSS 파일이 같이 쓰는 mixin 모음. 쓰는 쪽에서 `@use '../_theme.scss' as *;`로 불러온다.
+// 색상 값 자체는 global.scss의 CSS 변수(--primary 등)에 있다.
+
+// ---------- 반응형 (모바일 우선) ----------
+// 기본 스타일은 폰 화면 기준으로 쓰고, 넓은 화면에서만 아래 mixin 안에 덮어쓴다.
+$tablet: 768px;   // 태블릿 이상
+$desktop: 1024px; // PC 이상
+
+@mixin tablet {
+  @media (min-width: $tablet) { @content; }
+}
+
+@mixin desktop {
+  @media (min-width: $desktop) { @content; }
+}
+
+// 손가락으로 누르기 편한 최소 크기
+$touch-size: 44px;
+
+// 아이폰 하단 홈 바 같은 안전 영역만큼 더 띄운다
+@function safe-bottom($gap) {
+  @return calc(#{$gap} + env(safe-area-inset-bottom, 0px));
+}
+
+// ---------- 모양 ----------
+
+// 흰 배경 + 테두리가 있는 카드 모양
+@mixin card-box($radius: 16px) {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: $radius;
+}
+
+// 가로로 늘어놓고 양 끝 정렬
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

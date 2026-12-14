@@ -1,0 +1,17 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 뒤로 가기 버튼 + 제목 (폰에서는 제목이 길면 다음 줄로 내려간다)
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+
+  h2 {
+    font-size: 1.25rem;
+
+    @include tablet { font-size: 1.5rem; }
+  }
+}

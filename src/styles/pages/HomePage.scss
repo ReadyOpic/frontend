@@ -1,0 +1,41 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 시작 화면
+
+.home-hero {
+  margin-top: 18vh;
+  text-align: center;
+
+  h1 { font-size: 2.25rem; margin-bottom: 0.75rem; }
+  p { color: var(--muted); line-height: 1.6; word-break: keep-all; }
+
+  @include tablet {
+    margin-top: 22vh;
+
+    h1 { font-size: 2.75rem; }
+  }
+}
+
+// 초보자 모드 스위치
+.mode-toggle {
+  margin: 1.5rem auto 0;
+  max-width: 28rem;
+}
+
+.home .bottom-center {
+  bottom: safe-bottom(3rem);       // 폰 (원래 1rem)
+
+  @include tablet {
+    bottom: safe-bottom(9rem);     // 태블릿, PC (원래 2rem)
+  }
+}
+
+.home .bottom-center .btn {
+  @include tablet {
+    min-width: 340px;
+    min-height: 5rem;
+    padding: 1.125rem 3rem;
+    font-size: 1.375rem;
+    border-radius: 14px;
+  }
+}

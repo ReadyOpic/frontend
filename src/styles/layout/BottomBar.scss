@@ -1,0 +1,24 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 화면 아래 가운데 고정 버튼 줄 (모바일 우선)
+// 폰: 좌우 여백 안에서 버튼들이 폭을 나눠 가진다. 태블릿 이상: 가운데에 원래 크기로 놓인다.
+
+.bottom-center {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: safe-bottom(1rem);
+  padding: 0 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+
+  .btn { flex: 1 1 0; max-width: 320px; }
+
+  @include tablet {
+    bottom: safe-bottom(2rem);
+    padding: 0;
+
+    .btn { flex: 0 0 auto; max-width: none; }
+  }
+}

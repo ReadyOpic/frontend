@@ -1,0 +1,63 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 회차 상세 화면 (모바일 우선)
+
+// 종합 피드백 카드
+.detail-summary {
+  @include card-box;
+  padding: 1.125rem;
+  margin-bottom: 1.25rem;
+
+  h3 { margin-bottom: 0.5rem; }
+
+  @include tablet {
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+}
+
+.detail-level {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+
+  strong { color: var(--primary); font-size: 1.25rem; margin-left: 0.25rem; }
+}
+
+// 문제 번호 10개: 폰에서는 화면 폭에 맞춰 5칸씩, 태블릿 이상은 고정 크기
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax($touch-size, 1fr));
+  gap: 0.5rem;
+  max-width: 340px;
+
+  @include tablet {
+    grid-template-columns: repeat(5, 56px);
+    gap: 0.625rem;
+    max-width: none;
+  }
+}
+
+.q-btn {
+  @include card-box(12px);
+  height: 3.25rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &.active { background: var(--primary); color: white; border-color: var(--primary); }
+  &.empty { color: var(--muted); }
+
+  @include tablet { height: 56px; font-size: 1.125rem; }
+}
+
+.detail-body {
+  @include card-box;
+  margin-top: 1.25rem;
+  padding: 1.125rem;
+
+  @include tablet {
+    margin-top: 1.75rem;
+    padding: 1.5rem;
+  }
+}
