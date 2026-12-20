@@ -48,6 +48,7 @@ export default function MyPage() {
             <span className="round-no">{s.roundNo}회차</span>
             <span className="round-date">{formatDateTime(s.startedAt)}</span>
             {s.beginnerMode && <span className="round-badge">초보자</span>}
+            {s.topic && <span className="round-badge">{s.topic}</span>}
             {s.estimatedLevel && <span className="round-level">{s.estimatedLevel}</span>}
           </button>
         ))}

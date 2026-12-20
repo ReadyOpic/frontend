@@ -32,8 +32,8 @@
   font-size: 0.75rem;
   padding: 2px 10px;
   border-radius: 99px;
-  background: #eaf6e0;
-  color: #3d7e20;
+  background: var(--success-soft);
+  color: var(--success);
   font-weight: 600;
 }
 .round-level { color: var(--primary); font-weight: 700; }

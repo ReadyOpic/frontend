@@ -2,11 +2,19 @@ import Apis from './Api.js'
 
 // 백엔드는 모든 응답을 { status, message, code, timestamp, data }로 감싸서 보낸다. 화면에는 data만 넘긴다.
 
-/** 시작: 새 회차 + 문제 10개 (초보자 모드면 영어 예시 답안도 함께 온다) */
-export const startExam = async (beginnerMode = false) => {
-  const res = await Apis.post('/exams', { beginnerMode })
+/** 시작: 새 회차 + 문제 10개 (초보자 모드면 영어 예시 답안도 함께 온다)
+ *  topics: 고른 주제 code 배열 (비어 있으면 전체/랜덤, 여러 개면 그 주제들 안에서 섞어 낸다) */
+export const startExam = async (beginnerMode = false, topics = []) => {
+  const res = await Apis.post('/exams', { beginnerMode, topics })
   return res.data.data
 }
+
+/** 주제별 연습 모드에서 고를 수 있는 주제 목록 [{ code, label }] */
+export const getTopics = async () => {
+  const res = await Apis.get('/exams/topics')
+  return res.data.data
+}
+
 
 /** 시작 전 확인: 중간에 나온 회차가 있으면 이어서 풀 정보를, 없으면 null */
 export const getUnfinishedExam = async () => {

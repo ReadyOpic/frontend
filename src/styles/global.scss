@@ -12,6 +12,10 @@
   --primary-soft: #edf0ff;
   --danger: #e03131;
   --border: #e2e5ef;
+  --track: #c9ccd8;        // 꺼진 스위치 바탕
+  --success-soft: #eaf6e0; // 완료 배지
+  --success: #3d7e20;
+  color-scheme: light;
   font-family: system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -25,8 +29,32 @@
   --primary-soft: #eaf6e0;
 }
 
+// 다크 모드: <html data-theme="dark"> 일 때 색 변수만 바꾼다 (utils/theme.js가 붙인다)
+:root[data-theme='dark'] {
+  --bg: #14161f;
+  --card: #1e2130;
+  --text: #e6e8f0;
+  --muted: #9aa0b5;
+  --primary: #6b8cff;
+  --primary-dark: #8aa4ff; // 다크에서는 글자로 쓸 때 잘 보이게 더 밝게
+  --primary-soft: #262d4a;
+  --danger: #ff6b6b;
+  --border: #2e3244;
+  --track: #454a5e;
+  --success-soft: #24331c;
+  --success: #8fd16a;
+  color-scheme: dark;
+}
+
+// 다크 모드 + 초보자 모드: 어두운 바탕에서도 잘 보이는 연두색
+:root[data-theme='dark'] .beginner {
+  --primary: #5fae3a;
+  --primary-dark: #8fd16a;
+  --primary-soft: #24331c;
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; background: var(--bg); transition: background .2s, color .2s; }
 h1, h2, h3, h4 { margin: 0; }
 button { -webkit-tap-highlight-color: transparent; }
 

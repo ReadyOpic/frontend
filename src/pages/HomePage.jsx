@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { deleteUnfinishedExams, getUnfinishedExam, startExam } from '../apis/exam.js'
+import { deleteUnfinishedExams, getTopics, getUnfinishedExam, startExam } from '../apis/exam.js'
 import Button from '../component/common/Button.jsx'
 import Modal from '../component/common/Modal.jsx'
 import Toggle from '../component/common/Toggle.jsx'
+import TopicPicker from '../component/common/TopicPicker.jsx'
+import DarkModeToggle from '../component/common/DarkModeToggle.jsx'
 import BottomBar from '../component/layout/BottomBar.jsx'
 import '../styles/pages/HomePage.scss'
 
@@ -13,6 +15,12 @@ export default function HomePage() {
   const [error, setError] = useState('')
   const [beginnerMode, setBeginnerMode] = useState(false)
   const [unfinished, setUnfinished] = useState(null) // 중간에 나온 회차 (있으면 이어하기 모달을 띄운다)
+  const [topics, setTopics] = useState([])           // 주제별 연습 모드 선택지
+  const [selectedTopics, setSelectedTopics] = useState([]) // 고른 주제 code들 (비어 있으면 전체/랜덤)
+
+  useEffect(() => {
+    getTopics().then(setTopics).catch(() => {}) // 못 불러와도 전체/랜덤으로는 시작할 수 있다
+  }, [])
 
   // 시작: 중간에 나온 회차가 있으면 먼저 물어보고, 없으면 바로 새 회차를 만든다.
   const start = async () => {
@@ -33,7 +41,7 @@ export default function HomePage() {
   }
 
   const startNew = async () => {
-    const exam = await startExam(beginnerMode)
+    const exam = await startExam(beginnerMode, selectedTopics)
     navigate('/exam', { state: exam })
   }
 
@@ -79,6 +87,7 @@ export default function HomePage() {
             description="영어 예시 답안을 보고 따라 읽으며 발음 · 톤 · 끊어 읽기를 연습해요."
           />
         </div>
+        <TopicPicker topics={topics} value={selectedTopics} onChange={setSelectedTopics} disabled={loading} />
 
         {error && <p className="error">{error}</p>}
       </div>
@@ -88,6 +97,8 @@ export default function HomePage() {
           {loading ? (beginnerMode ? '문제와 예시 답안 만드는 중…' : '문제 만드는 중…') : '시작'}
         </Button>
       </BottomBar>
+
+      <DarkModeToggle />
 
       <Button corner className="corner-top-mobile" onClick={() => navigate('/mypage')}>마이페이지</Button>
 
@@ -107,7 +118,7 @@ export default function HomePage() {
 
 // "초보자 모드로 10문제 중 3문제까지 녹음한 시험이 있어요." 같은 안내 문구
 function unfinishedMessage(exam) {
-  const mode = exam.beginnerMode ? '초보자 모드' : '일반 모드'
+  const mode = (exam.beginnerMode ? '초보자 모드' : '일반 모드') + (exam.topic ? ` · ${exam.topic}` : '')
   const total = exam.questions.length
   const progress = exam.answeredCount > 0
     ? `${total}문제 중 ${exam.answeredCount}문제를 녹음한`

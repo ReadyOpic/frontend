@@ -85,7 +85,7 @@ export default function SessionDetailPage() {
 
   return (
     <div className={`page detail ${detail.beginnerMode ? 'beginner' : ''}`}>
-      <PageHeader backTo="/mypage" backLabel="← 마이페이지" title={`${detail.roundNo}회차 · ${formatDateTime(detail.startedAt)}`} />
+      <PageHeader backTo="/mypage" backLabel="← 마이페이지" title={`${detail.roundNo}회차 · ${formatDateTime(detail.startedAt)}${detail.topic ? ` · ${detail.topic}` : ''}`} />
 
       <section className="detail-summary">
         <h3>종합 피드백</h3>
