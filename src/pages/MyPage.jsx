@@ -10,12 +10,12 @@ import '../styles/pages/MyPage.scss'
 
 export default function MyPage() {
   const navigate = useNavigate()
-  const [sessions, setSessions] = useState(null)
+  const [exams, setExams] = useState(null)
   const [error, setError] = useState('')
   const [me, setMe] = useState(null)
 
   useEffect(() => {
-    findHistory().then(setSessions).catch((e) => setError(e.message))
+    findHistory().then(setExams).catch((e) => setError(e.message))
     findMyInfo().then(setMe).catch(() => {})
   }, [])
 
@@ -40,16 +40,16 @@ export default function MyPage() {
       </div>
 
       {error && <p className="error">{error}</p>}
-      {sessions?.length === 0 && <p className="muted">아직 끝낸 회차가 없습니다.</p>}
+      {exams?.length === 0 && <p className="muted">아직 끝낸 회차가 없습니다.</p>}
 
       <div className="round-list">
-        {sessions?.map((s) => (
-          <button key={s.sessionId} className="round-btn" onClick={() => navigate('/history', { state: { sessionId: s.sessionId } })}>
-            <span className="round-no">{s.roundNo}회차</span>
-            <span className="round-date">{formatDateTime(s.startedAt)}</span>
-            {s.beginnerMode && <span className="round-badge">초보자</span>}
-            {s.topic && <span className="round-badge">{s.topic}</span>}
-            {s.estimatedLevel && <span className="round-level">{s.estimatedLevel}</span>}
+        {exams?.map((exam) => (
+          <button key={exam.examId} className="round-btn" onClick={() => navigate('/history', { state: { examId: exam.examId } })}>
+            <span className="round-no">{exam.roundNumber}회차</span>
+            <span className="round-date">{formatDateTime(exam.startedTime)}</span>
+            {exam.beginnerMode && <span className="round-badge">초보자</span>}
+            {exam.topic && <span className="round-badge">{exam.topic}</span>}
+            {exam.estimatedLevel && <span className="round-level">{exam.estimatedLevel}</span>}
           </button>
         ))}
       </div>

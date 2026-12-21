@@ -4,7 +4,7 @@ import HomePage from '../pages/HomePage.jsx'
 import ExamPage from '../pages/ExamPage.jsx'
 import FeedbackPage from '../pages/FeedbackPage.jsx'
 import MyPage from '../pages/MyPage.jsx'
-import SessionDetailPage from '../pages/SessionDetailPage.jsx'
+import ExamDetailPage from '../pages/ExamDetailPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import LoginCallbackPage from '../pages/LoginCallbackPage.jsx'
 
@@ -36,7 +36,7 @@ const Router = createBrowserRouter([
   },
   {
     path: '/history',
-    element: <RequireAuth><SessionDetailPage /></RequireAuth>,
+    element: <RequireAuth><ExamDetailPage /></RequireAuth>,
   },
   {
     path: '*',

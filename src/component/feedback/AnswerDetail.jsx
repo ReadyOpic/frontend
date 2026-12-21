@@ -9,7 +9,7 @@ export default function AnswerDetail({ answer }) {
   return (
     <div className="answer-detail">
       <section>
-        <h4>문제 {answer.orderNo} · {answer.questionType}</h4>
+        <h4>문제 {answer.orderNumber} · {answer.questionType}</h4>
         <p className="question-text small">{answer.question}</p>
       </section>
 

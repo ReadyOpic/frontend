@@ -15,7 +15,6 @@ export const getTopics = async () => {
   return res.data.data
 }
 
-
 /** 시작 전 확인: 중간에 나온 회차가 있으면 이어서 풀 정보를, 없으면 null */
 export const getUnfinishedExam = async () => {
   const res = await Apis.get('/exams/unfinished')
@@ -28,9 +27,9 @@ export const deleteUnfinishedExams = async () => {
 }
 
 /** Next: 녹음 업로드 */
-export const submitAnswer = async (sessionId, questionId, wavBlob) => {
+export const submitAnswer = async (examId, questionId, wavBlob) => {
   const form = new FormData()
-  form.append('sessionId', sessionId)
+  form.append('examId', examId)
   form.append('questionId', questionId)
   form.append('audio', wavBlob, `q${questionId}.wav`)
   const res = await Apis.post('/exams/answer', form)
@@ -38,21 +37,21 @@ export const submitAnswer = async (sessionId, questionId, wavBlob) => {
 }
 
 /** 끝내기: 남은 분석을 기다리고 종합 피드백 생성 */
-export const completeExam = async (sessionId) => {
-  const res = await Apis.post('/exams/complete', { sessionId })
+export const completeExam = async (examId) => {
+  const res = await Apis.post('/exams/complete', { examId })
   return res.data.data
 }
 
 // 같은 회차에 complete 요청이 두 번 가지 않게 막는다 (React StrictMode 등).
 const completing = new Map()
-export const completeOnce = (sessionId) => {
-  if (!completing.has(sessionId)) {
-    const p = completeExam(sessionId).finally(() => {
-      setTimeout(() => completing.delete(sessionId), 0)
+export const completeOnce = (examId) => {
+  if (!completing.has(examId)) {
+    const request = completeExam(examId).finally(() => {
+      setTimeout(() => completing.delete(examId), 0)
     })
-    completing.set(sessionId, p)
+    completing.set(examId, request)
   }
-  return completing.get(sessionId)
+  return completing.get(examId)
 }
 
 /** 문제마다 피드백: 답변 1개의 분석 결과 (status가 UPLOADED/ANALYZING이면 아직 분석 중) */

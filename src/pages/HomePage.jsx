@@ -51,7 +51,7 @@ export default function HomePage() {
     setUnfinished(null)
     if (exam.startIndex >= exam.questions.length) {
       // 모든 문제를 녹음하고 결과를 보기 전에 나온 경우: 바로 결과 화면으로
-      navigate('/feedback', { state: { sessionId: exam.sessionId } })
+      navigate('/feedback', { state: { examId: exam.examId } })
     } else {
       navigate('/exam', { state: exam })
     }
@@ -94,7 +94,7 @@ export default function HomePage() {
 
       <BottomBar>
         <Button variant="primary" size="large" onClick={start} disabled={loading}>
-          {loading ? (beginnerMode ? '문제와 예시 답안 만드는 중…' : '문제 만드는 중…') : '시작'}
+          {startLabel(loading, beginnerMode)}
         </Button>
       </BottomBar>
 
@@ -114,6 +114,13 @@ export default function HomePage() {
       />
     </div>
   )
+}
+
+// 시작 버튼 글자: 문제를 만드는 동안에는 진행 중 문구를 보여준다.
+function startLabel(loading, beginnerMode) {
+  if (!loading) return '시작'
+  if (beginnerMode) return '문제와 예시 답안 만드는 중…'
+  return '문제 만드는 중…'
 }
 
 // "초보자 모드로 10문제 중 3문제까지 녹음한 시험이 있어요." 같은 안내 문구

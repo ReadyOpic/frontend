@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
-import { findSessionDetail } from '../apis/history.js'
+import { findExamDetail } from '../apis/history.js'
 import { findAudioBlob } from '../apis/audio.js'
 import AnswerDetail from '../component/feedback/AnswerDetail.jsx'
 import Button from '../component/common/Button.jsx'
@@ -9,11 +9,11 @@ import Spinner from '../component/common/Spinner.jsx'
 import CenteredPage from '../component/layout/CenteredPage.jsx'
 import PageHeader from '../component/layout/PageHeader.jsx'
 import { formatDateTime } from '../utils/format.js'
-import '../styles/pages/SessionDetailPage.scss'
+import '../styles/pages/ExamDetailPage.scss'
 
-export default function SessionDetailPage() {
+export default function ExamDetailPage() {
   // 회차 id는 URL이 아니라 라우터 state로 받는다 (새로고침해도 유지된다).
-  const sessionId = useLocation().state?.sessionId
+  const examId = useLocation().state?.examId
   const [detail, setDetail] = useState(null)
   const [selected, setSelected] = useState(null)
   const [playing, setPlaying] = useState(false)
@@ -24,9 +24,9 @@ export default function SessionDetailPage() {
   const playIdRef = useRef(0)
 
   useEffect(() => {
-    if (!sessionId) return
-    findSessionDetail(sessionId).then(setDetail).catch((e) => setError(e.message))
-  }, [sessionId])
+    if (!examId) return
+    findExamDetail(examId).then(setDetail).catch((e) => setError(e.message))
+  }, [examId])
 
   // 재생을 멈추고 blob URL을 해제한다.
   const releaseAudio = () => {
@@ -79,13 +79,16 @@ export default function SessionDetailPage() {
   }
 
   // 주소를 직접 입력해 들어와서 회차 정보가 없으면 마이페이지로 보낸다.
-  if (!sessionId) return <Navigate to="/mypage" replace />
+  if (!examId) return <Navigate to="/mypage" replace />
   if (error && !detail) return <CenteredPage><p className="error">{error}</p></CenteredPage>
   if (!detail) return <CenteredPage><Spinner /></CenteredPage>
 
+  const topicSuffix = detail.topic ? ` · ${detail.topic}` : ''
+  const title = `${detail.roundNumber}회차 · ${formatDateTime(detail.startedTime)}${topicSuffix}`
+
   return (
     <div className={`page detail ${detail.beginnerMode ? 'beginner' : ''}`}>
-      <PageHeader backTo="/mypage" backLabel="← 마이페이지" title={`${detail.roundNo}회차 · ${formatDateTime(detail.startedAt)}${detail.topic ? ` · ${detail.topic}` : ''}`} />
+      <PageHeader backTo="/mypage" backLabel="← 마이페이지" title={title} />
 
       <section className="detail-summary">
         <h3>종합 피드백</h3>
@@ -100,7 +103,7 @@ export default function SessionDetailPage() {
             className={`q-btn ${selected?.questionId === a.questionId ? 'active' : ''} ${a.answerId ? '' : 'empty'}`}
             onClick={() => select(a)}
           >
-            {a.orderNo}
+            {a.orderNumber}
           </button>
         ))}
       </div>

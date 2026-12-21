@@ -7,7 +7,7 @@ export const findHistory = async () => {
 }
 
 /** 회차 상세: 문제별 답변과 피드백 */
-export const findSessionDetail = async (sessionId) => {
-  const res = await Apis.get(`/history/${sessionId}`)
+export const findExamDetail = async (examId) => {
+  const res = await Apis.get(`/history/${examId}`)
   return res.data.data
 }

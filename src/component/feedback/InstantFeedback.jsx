@@ -6,6 +6,8 @@ import AnswerDetail from './AnswerDetail.jsx'
 import { useAnswerFeedback } from '../../hooks/useAnswerFeedback.js'
 import '../../styles/components/InstantFeedback.scss'
 
+const PLAY_ERROR_MESSAGE = '녹음을 재생할 수 없습니다.\n잠시 후 다시 시도해 주세요.'
+
 /**
  * 시험 중 "문제마다 피드백": 방금 올린 답변의 분석이 끝나면 그 문제의 피드백을 보여준다.
  * audio: 방금 녹음한 WAV blob. 서버에서 다시 받지 않고 브라우저에 있는 것을 바로 재생한다.
@@ -24,7 +26,7 @@ export default function InstantFeedback({ answerId, audio }) {
     player.onended = () => setPlaying(false)
     player.onerror = () => {
       setPlaying(false)
-      setPlayError('녹음을 재생할 수 없습니다.\n잠시 후 다시 시도해 주세요.')
+      setPlayError(PLAY_ERROR_MESSAGE)
     }
     audioRef.current = player
     return () => {
@@ -49,7 +51,7 @@ export default function InstantFeedback({ answerId, audio }) {
       await player.play()
     } catch {
       setPlaying(false)
-      setPlayError('녹음을 재생할 수 없습니다.\n잠시 후 다시 시도해 주세요.')
+      setPlayError(PLAY_ERROR_MESSAGE)
     }
   }
 

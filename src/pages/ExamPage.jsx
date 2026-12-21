@@ -60,25 +60,26 @@ export default function ExamPage() {
     }
   }
 
-  // 다음 문제로 (마지막 문제면 결과 화면으로)
-  const goNext = () => {
+  // 피드백을 닫고 이번 문제의 녹음을 비운다.
+  const resetAnswer = () => {
     setFeedbackAnswerId(null)
     setFeedbackAudio(null)
     setRecorded(null)
+  }
+
+  // 다음 문제로 (마지막 문제면 결과 화면으로)
+  const goNext = () => {
+    resetAnswer()
     cancel()
     if (isLast) {
-      navigate('/feedback', { replace: true, state: { sessionId: exam.sessionId } })
+      navigate('/feedback', { replace: true, state: { examId: exam.examId } })
     } else {
       setIndex((i) => i + 1)
     }
   }
 
   // 피드백을 보고 같은 문제를 다시 녹음 (다시 올리면 이전 답변을 덮어쓴다)
-  const retry = () => {
-    setFeedbackAnswerId(null)
-    setFeedbackAudio(null)
-    setRecorded(null)
-  }
+  const retry = resetAnswer
 
   const next = async () => {
     setError('')
@@ -89,7 +90,7 @@ export default function ExamPage() {
     setSaving(true)
     let uploaded = null
     try {
-      if (wav) uploaded = await submitAnswer(exam.sessionId, question.questionId, wav)
+      if (wav) uploaded = await submitAnswer(exam.examId, question.questionId, wav)
     } catch (e) {
       setError('녹음 저장 실패: ' + e.message)
       setSaving(false)
@@ -106,6 +107,10 @@ export default function ExamPage() {
     }
     goNext()
   }
+
+  let nextLabel = 'Next'
+  if (saving) nextLabel = '저장 중…'
+  else if (isLast) nextLabel = '끝내기'
 
   return (
     <div className={`page exam ${exam.beginnerMode ? 'beginner' : ''}`}>
@@ -157,7 +162,7 @@ export default function ExamPage() {
               {recording ? '녹음 정지' : 'Recording'}
             </Button>
             <Button size="large" onClick={next} disabled={saving}>
-              {saving ? '저장 중…' : isLast ? '끝내기' : 'Next'}
+              {nextLabel}
             </Button>
           </>
         )}
