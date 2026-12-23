@@ -30,6 +30,10 @@ export default function InstantFeedback({ answerId, audio }) {
     }
     audioRef.current = player
     return () => {
+      // blob URL을 해제하면 미리 읽던 Audio가 error를 낸다. 버린 Audio의 이벤트는 받지 않는다.
+      // (개발 모드 StrictMode는 effect를 한 번 정리했다 다시 실행하므로, 이게 없으면 녹음 직후 "재생 실패"가 매번 뜬다)
+      player.onended = null
+      player.onerror = null
       player.pause()
       audioRef.current = null
       URL.revokeObjectURL(url)

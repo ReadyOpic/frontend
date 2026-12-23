@@ -1,0 +1,75 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 시험 화면 문제 번호 오른쪽의 주제 칩 (모바일 우선, 색은 테마 변수만 써서 다크 모드에서도 그대로 맞는다)
+
+.exam-topic {
+  position: relative;
+  min-width: 0;
+}
+
+.exam-topic-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.3rem 0.625rem;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  @include tablet { padding: 0.4rem 0.85rem; font-size: 0.875rem; }
+
+  // 고른 주제가 없을 때: 회색
+  &.all {
+    border-color: var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-weight: 400;
+  }
+}
+
+button.exam-topic-chip {
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  // 칩은 작게 보이지만 누르는 영역은 손가락 크기만큼 넓힌다
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: $touch-size;
+    transform: translateY(-50%);
+  }
+}
+
+// 긴 이름은 …으로 줄이고, "외 N개"는 항상 보이게 둔다
+.exam-topic-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.exam-topic-more { flex: none; }
+
+// 칩을 누르면 나오는 전체 주제 목록
+.exam-topic-popover {
+  @include card-box(12px);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 10;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+  font-size: 0.875rem;
+  word-break: keep-all;
+
+  strong { color: var(--muted); font-size: 0.75rem; }
+  ul { margin: 0.375rem 0 0; padding: 0; list-style: none; line-height: 1.7; }
+}

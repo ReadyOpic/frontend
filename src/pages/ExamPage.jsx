@@ -7,6 +7,7 @@ import Button from '../component/common/Button.jsx'
 import Toggle from '../component/common/Toggle.jsx'
 import BottomBar from '../component/layout/BottomBar.jsx'
 import SampleAnswer from '../component/common/SampleAnswer.jsx'
+import TopicChip from '../component/exam/TopicChip.jsx'
 import InstantFeedback from '../component/feedback/InstantFeedback.jsx'
 import { formatSeconds } from '../utils/format.js'
 import '../styles/pages/ExamPage.scss'
@@ -114,7 +115,10 @@ export default function ExamPage() {
 
   return (
     <div className={`page exam ${exam.beginnerMode ? 'beginner' : ''}`}>
-      <div className="progress-box">{index + 1} / {total}</div>
+      <div className="exam-top">
+        <div className="progress-box">{index + 1} / {total}</div>
+        <TopicChip topic={exam.topic} />
+      </div>
 
       <div className="instant-toggle">
         <Toggle

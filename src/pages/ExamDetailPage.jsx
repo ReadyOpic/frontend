@@ -31,7 +31,13 @@ export default function ExamDetailPage() {
   // 재생을 멈추고 blob URL을 해제한다.
   const releaseAudio = () => {
     playIdRef.current += 1
-    audioRef.current?.pause()
+    const audio = audioRef.current
+    if (audio) {
+      // blob URL을 해제하면 Audio가 error를 낼 수 있다. 버린 Audio의 이벤트는 받지 않는다.
+      audio.onended = null
+      audio.onerror = null
+      audio.pause()
+    }
     audioRef.current = null
     if (audioUrlRef.current) {
       URL.revokeObjectURL(audioUrlRef.current)

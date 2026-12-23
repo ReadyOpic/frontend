@@ -7,11 +7,13 @@ import Toggle from '../component/common/Toggle.jsx'
 import TopicPicker from '../component/common/TopicPicker.jsx'
 import DarkModeToggle from '../component/common/DarkModeToggle.jsx'
 import BottomBar from '../component/layout/BottomBar.jsx'
+import ExamSkeleton from '../component/exam/ExamSkeleton.jsx'
 import '../styles/pages/HomePage.scss'
 
 export default function HomePage() {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
+  const [creating, setCreating] = useState(false) // 문제를 만드는 중 (시험 화면 모양의 스켈레톤을 띄운다)
   const [error, setError] = useState('')
   const [beginnerMode, setBeginnerMode] = useState(false)
   const [unfinished, setUnfinished] = useState(null) // 중간에 나온 회차 (있으면 이어하기 모달을 띄운다)
@@ -35,12 +37,19 @@ export default function HomePage() {
       }
       await startNew()
     } catch (e) {
-      setError(e.message)
-      setLoading(false)
+      showError(e)
     }
   }
 
+  // 실패하면 고른 모드와 주제를 그대로 둔 채 시작 화면으로 돌아온다.
+  const showError = (e) => {
+    setError(e.message)
+    setLoading(false)
+    setCreating(false)
+  }
+
   const startNew = async () => {
+    setCreating(true)
     const exam = await startExam(beginnerMode, selectedTopics)
     navigate('/exam', { state: exam })
   }
@@ -66,12 +75,13 @@ export default function HomePage() {
       await deleteUnfinishedExams()
       await startNew()
     } catch (e) {
-      setError(e.message)
-      setLoading(false)
+      showError(e)
     }
   }
 
   const closeModal = () => setUnfinished(null)
+
+  if (creating) return <ExamSkeleton beginnerMode={beginnerMode} />
 
   return (
     <div className={`page home ${beginnerMode ? 'beginner' : ''}`}>
@@ -94,7 +104,7 @@ export default function HomePage() {
 
       <BottomBar>
         <Button variant="primary" size="large" onClick={start} disabled={loading}>
-          {startLabel(loading, beginnerMode)}
+          {loading ? '확인 중…' : '시작'}
         </Button>
       </BottomBar>
 
@@ -114,13 +124,6 @@ export default function HomePage() {
       />
     </div>
   )
-}
-
-// 시작 버튼 글자: 문제를 만드는 동안에는 진행 중 문구를 보여준다.
-function startLabel(loading, beginnerMode) {
-  if (!loading) return '시작'
-  if (beginnerMode) return '문제와 예시 답안 만드는 중…'
-  return '문제 만드는 중…'
 }
 
 // "초보자 모드로 10문제 중 3문제까지 녹음한 시험이 있어요." 같은 안내 문구

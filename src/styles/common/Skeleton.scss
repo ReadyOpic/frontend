@@ -1,0 +1,20 @@
+// 내용이 들어올 자리를 미리 보여 주는 블록 (빛이 왼쪽에서 오른쪽으로 지나간다)
+
+.skeleton {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--border) 35%, var(--primary-soft) 50%, var(--border) 65%);
+  background-size: 300% 100%;
+  animation: skeleton-shimmer 1.8s linear infinite;
+
+  // 기기에서 "동작 줄이기"를 켠 사용자에게는 움직이지 않는 블록만 보여 준다
+  @media (prefers-reduced-motion: reduce) {
+    background: var(--border);
+    animation: none;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}

@@ -14,6 +14,20 @@
   @include tablet { margin-bottom: 2.5rem; }
 }
 
+// 맨 윗줄: 문제 번호는 가운데, 주제 칩은 오른쪽 끝
+.exam-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+
+  @include tablet { margin-bottom: 2.5rem; }
+
+  .progress-box { grid-column: 2; margin: 0; }
+  > :last-child { justify-self: end; max-width: 100%; }
+}
+
 // "문제마다 피드백" 스위치
 .instant-toggle {
   margin-bottom: 1rem;
