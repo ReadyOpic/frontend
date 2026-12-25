@@ -13,6 +13,8 @@ export function useRecorder() {
   const streamRef = useRef(null)
   const chunksRef = useRef([])
   const timerRef = useRef(null)
+  const startingRef = useRef(false) // 마이크 권한을 기다리는 중 (버튼을 두 번 눌러도 한 번만 켠다)
+  const mountedRef = useRef(true)
 
   const cleanup = useCallback(() => {
     clearInterval(timerRef.current)
@@ -21,17 +23,31 @@ export function useRecorder() {
   }, [])
 
   const start = useCallback(async () => {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-    streamRef.current = stream
-    chunksRef.current = []
-    const recorder = new MediaRecorder(stream)
-    recorder.ondataavailable = (e) => e.data.size > 0 && chunksRef.current.push(e.data)
-    recorder.start()
-    recorderRef.current = recorder
-    setSeconds(0)
-    timerRef.current = setInterval(() => setSeconds((s) => s + 1), 1000)
-    setRecording(true)
-  }, [])
+    if (startingRef.current) return
+    startingRef.current = true
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      if (!mountedRef.current) {
+        // 권한을 기다리는 동안 화면을 떠났으면 마이크를 바로 끈다
+        stream.getTracks().forEach((t) => t.stop())
+        return
+      }
+      streamRef.current = stream
+      chunksRef.current = []
+      const recorder = new MediaRecorder(stream)
+      recorder.ondataavailable = (e) => e.data.size > 0 && chunksRef.current.push(e.data)
+      recorder.start()
+      recorderRef.current = recorder
+      setSeconds(0)
+      timerRef.current = setInterval(() => setSeconds((s) => s + 1), 1000)
+      setRecording(true)
+    } catch (e) {
+      cleanup()
+      throw e
+    } finally {
+      startingRef.current = false
+    }
+  }, [cleanup])
 
   /** 녹음을 멈추고 WAV Blob을 돌려준다. 녹음 중이 아니면 null. */
   const stop = useCallback(() => {
@@ -53,9 +69,13 @@ export function useRecorder() {
     })
   }, [cleanup])
 
-  useEffect(() => () => {
-    if (recorderRef.current?.state === 'recording') recorderRef.current.stop()
-    cleanup()
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+      if (recorderRef.current?.state === 'recording') recorderRef.current.stop()
+      cleanup()
+    }
   }, [cleanup])
 
   return { recording, seconds, start, stop }

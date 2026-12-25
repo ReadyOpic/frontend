@@ -1,4 +1,5 @@
 import SampleAnswer from '../common/SampleAnswer.jsx'
+import HighlightedTranscript from './HighlightedTranscript.jsx'
 import '../../styles/components/AnswerDetail.scss'
 
 /**
@@ -23,7 +24,7 @@ export default function AnswerDetail({ answer }) {
         <>
           <section>
             <h4>내 답변 {answer.score != null && <span className="score">{answer.score}점</span>}</h4>
-            <p className="transcript">{answer.transcript}</p>
+            <HighlightedTranscript key={answer.answerId} text={answer.transcript} highlights={answer.highlights} />
           </section>
           {answer.grammarFeedback && (
             <section>

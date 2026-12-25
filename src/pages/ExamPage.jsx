@@ -75,7 +75,9 @@ export default function ExamPage() {
     if (isLast) {
       navigate('/feedback', { replace: true, state: { examId: exam.examId } })
     } else {
-      setIndex((i) => i + 1)
+      setIndex(index + 1)
+      // 새로고침해도 이 문제부터 이어지게 위치를 라우터 state에 남긴다
+      navigate('.', { replace: true, state: { ...exam, startIndex: index + 1 } })
     }
   }
 
@@ -84,13 +86,18 @@ export default function ExamPage() {
 
   const next = async () => {
     setError('')
+    setSaving(true) // 녹음을 멈추고 변환하는 동안 버튼을 또 누르지 못하게 먼저 잠근다
     let wav = recorded
-    if (recording) wav = await stop()
-    if (!wav && !window.confirm('녹음하지 않았습니다. 이 문제를 건너뛸까요?')) return
-
-    setSaving(true)
     let uploaded = null
     try {
+      if (recording) {
+        wav = await stop()
+        setRecorded(wav) // 업로드가 실패해도 다시 누르면 이 녹음을 올린다
+      }
+      if (!wav && !window.confirm('녹음하지 않았습니다. 이 문제를 건너뛸까요?')) {
+        setSaving(false)
+        return
+      }
       if (wav) uploaded = await submitAnswer(exam.examId, question.questionId, wav)
     } catch (e) {
       setError('녹음 저장 실패: ' + e.message)

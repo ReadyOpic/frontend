@@ -61,7 +61,9 @@ Apis.interceptors.response.use(
         try {
           await reissue()
           return Apis.request(originalConfig)
-        } catch {
+        } catch (e) {
+          // 서버가 재발급을 거절했을 때만 로그아웃한다. 인터넷이 잠깐 끊긴 것이면 로그인을 유지한다.
+          if (!e.response) return Promise.reject(new Error('서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'))
           redirectToLogin() // Refresh Token도 만료됐거나 로그아웃된 경우
         }
       } else {

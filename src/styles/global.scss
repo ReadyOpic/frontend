@@ -15,6 +15,10 @@
   --track: #c9ccd8;        // 꺼진 스위치 바탕
   --success-soft: #eaf6e0; // 완료 배지
   --success: #3d7e20;
+  --tense: #e03131;        // 답변 원문 표시: 시제 오류
+  --tense-soft: #ffd9d9;
+  --awkward: #e0a800;      // 답변 원문 표시: 어색한 표현
+  --awkward-soft: #fff0a8;
   color-scheme: light;
   font-family: system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
   color: var(--text);
@@ -43,6 +47,10 @@
   --track: #454a5e;
   --success-soft: #24331c;
   --success: #8fd16a;
+  --tense: #ff6b6b;
+  --tense-soft: #5c2830;
+  --awkward: #ffd43b;
+  --awkward-soft: #574a17;
   color-scheme: dark;
 }
 

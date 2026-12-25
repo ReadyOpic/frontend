@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { completeOnce } from '../apis/exam.js'
 import { useSpeech } from '../hooks/useSpeech.js'
@@ -18,18 +18,27 @@ export default function FeedbackPage() {
   const [error, setError] = useState('')
   const [openQuestion, setOpenQuestion] = useState(null)
 
+  const mountedRef = useRef(true)
+
   const load = () => {
     if (!examId) return
     setError('')
     completeOnce(examId)
       .then((data) => {
+        if (!mountedRef.current) return // 기다리다 화면을 떠났으면 읽어 주지 않는다
         setFeedback(data)
         speak(spokenSummary(data), 'ko-KR')
       })
       .catch((e) => setError(e.message))
   }
 
-  useEffect(load, [examId]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    mountedRef.current = true
+    load()
+    return () => {
+      mountedRef.current = false
+    }
+  }, [examId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const goHome = () => {
     cancel()

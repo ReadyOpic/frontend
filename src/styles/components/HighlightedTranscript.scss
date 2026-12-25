@@ -1,0 +1,78 @@
+// 내 답변 원문에 틀린 곳을 색으로 표시 (시제: 빨강, 어색한 표현: 노랑). 색 값은 global.scss에 있다.
+
+.transcript-box { position: relative; }
+
+.hl {
+  color: inherit;
+  border-radius: 3px;
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+
+  &.tense {
+    background: var(--tense-soft);
+    text-decoration-color: var(--tense);
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+  }
+
+  &.awkward {
+    background: var(--awkward-soft);
+    text-decoration-color: var(--awkward);
+  }
+
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  &.active { box-shadow: 0 0 0 2px var(--primary); }
+}
+
+// 고친 표현과 설명이 뜨는 말풍선
+.hl-tip {
+  position: absolute;
+  z-index: 20;
+  width: max-content;
+  padding: 0.625rem 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  pointer-events: none; // 말풍선이 아래 글자를 가려도 마우스로 다른 표시를 고를 수 있게
+
+  p { margin: 0.25rem 0 0; font-size: 0.875rem; word-break: keep-all; }
+}
+
+.hl-type {
+  margin-right: 0.5rem;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &.tense { background: var(--tense-soft); }
+  &.awkward { background: var(--awkward-soft); }
+}
+
+.hl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hl-dot {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.3125rem;
+  border-radius: 3px;
+
+  &.tense { background: var(--tense); }
+  &.awkward { background: var(--awkward); }
+}

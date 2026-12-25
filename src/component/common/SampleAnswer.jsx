@@ -10,7 +10,8 @@ export default function SampleAnswer({ text, className = '' }) {
   const { speak, cancel, speaking } = useSpeech()
   if (!text) return null
 
-  const parts = text.split('/').map((p) => p.trim()).filter(Boolean)
+  // 24/7, and/or처럼 단어 안에 붙은 /는 쉬는 표시가 아니다
+  const parts = text.split(/\s\/|\/\s/).map((p) => p.trim()).filter(Boolean)
   const plain = parts.join(' ')
 
   return (
