@@ -1,0 +1,52 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 오답노트: 틀린 표현 목록 (모바일 우선)
+
+.page.mistake { // .page의 최대 폭(880px)을 덮어쓰려고 같이 쓴다
+  @include tablet { max-width: 640px; }
+}
+
+// 유형 고르기. 폰에서도 한 줄에 들어가게 작게 둔다
+.mistake-filter {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mistake-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: $touch-size;
+  margin-bottom: -1px; // 고른 탭의 밑줄이 아래 선 위에 겹치게
+  padding: 0 0.5rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+
+  @include tablet { padding: 0 0.75rem; }
+
+  &.active { border-bottom-color: var(--primary); color: var(--text); font-weight: 600; }
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+}
+
+// 정렬 안내 + 복습 버튼. 화면에 고정하지 않아서 목록이나 쪽 넘기기를 가리지 않는다
+.mistake-toolbar {
+  @include flex-between;
+  margin: 1rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.mistake-list {
+  @include card-box(12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}

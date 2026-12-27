@@ -39,6 +39,11 @@ export default function MyPage() {
         <Button size="small" variant="ghost" onClick={handleLogout}>로그아웃</Button>
       </div>
 
+      <button className="mistake-link" onClick={() => navigate('/mistake')}>
+        <strong>오답노트</strong>
+        <span>틀린 표현 모아 보고 복습하기 →</span>
+      </button>
+
       {error && <p className="error">{error}</p>}
       {exams?.length === 0 && <p className="muted">아직 끝낸 회차가 없습니다.</p>}
 

@@ -5,6 +5,8 @@ import ExamPage from '../pages/ExamPage.jsx'
 import FeedbackPage from '../pages/FeedbackPage.jsx'
 import MyPage from '../pages/MyPage.jsx'
 import ExamDetailPage from '../pages/ExamDetailPage.jsx'
+import MistakePage from '../pages/MistakePage.jsx'
+import MistakeReviewPage from '../pages/MistakeReviewPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import LoginCallbackPage from '../pages/LoginCallbackPage.jsx'
 
@@ -37,6 +39,14 @@ const Router = createBrowserRouter([
   {
     path: '/history',
     element: <RequireAuth><ExamDetailPage /></RequireAuth>,
+  },
+  {
+    path: '/mistake',
+    element: <RequireAuth><MistakePage /></RequireAuth>,
+  },
+  {
+    path: '/mistake/review',
+    element: <RequireAuth><MistakeReviewPage /></RequireAuth>,
   },
   {
     path: '*',

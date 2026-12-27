@@ -17,6 +17,8 @@
   --success: #3d7e20;
   --tense: #e03131;        // 답변 원문 표시: 시제 오류
   --tense-soft: #ffd9d9;
+  --plural: #1c7ed6;       // 답변 원문 표시: 단복수 오류
+  --plural-soft: #d0ebff;
   --awkward: #e0a800;      // 답변 원문 표시: 어색한 표현
   --awkward-soft: #fff0a8;
   color-scheme: light;
@@ -49,6 +51,8 @@
   --success: #8fd16a;
   --tense: #ff6b6b;
   --tense-soft: #5c2830;
+  --plural: #4dabf7;
+  --plural-soft: #1b4060;
   --awkward: #ffd43b;
   --awkward-soft: #574a17;
   color-scheme: dark;

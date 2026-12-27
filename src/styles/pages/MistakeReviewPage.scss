@@ -1,0 +1,9 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 오답노트 복습 화면 (모바일 우선)
+
+.page.mistake-review { // .page의 최대 폭(880px)을 덮어쓰려고 같이 쓴다
+  @include tablet { max-width: 640px; }
+
+  .error { text-align: center; }
+}

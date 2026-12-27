@@ -1,0 +1,72 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 복습 카드: 누르면 뒤집힌다 (모바일 우선)
+
+.mistake-card {
+  display: grid; // 두 면을 같은 칸에 겹쳐서 카드 높이가 더 긴 면에 맞춰지게 한다
+  width: 100%;
+  min-height: 20rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  perspective: 1200px;
+
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 16px; }
+
+  &.flipped {
+    .front { transform: rotateY(180deg); }
+    .back { transform: rotateY(0deg); }
+  }
+}
+
+.mistake-face {
+  @include card-box;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.5rem 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  backface-visibility: hidden;
+  transition: transform .4s;
+
+  @include tablet { padding: 2rem; }
+
+  &.back { transform: rotateY(-180deg); }
+
+  // 기기에서 "동작 줄이기"를 켠 사용자에게는 바로 바꿔 보여 준다
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+.mistake-expression {
+  font-size: 1.375rem;
+
+  @include tablet { font-size: 1.625rem; }
+
+  .back & { color: var(--primary); }
+}
+
+.mistake-hint { color: var(--muted); font-size: 0.8125rem; word-break: keep-all; }
+.mistake-before { color: var(--muted); text-decoration: line-through; }
+
+// 예문: 내가 말한 문장과 그때의 문제
+.mistake-example {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9375rem;
+  text-align: left;
+
+  small { color: var(--muted); }
+  small:not(:first-child) { margin-top: 0.625rem; }
+}

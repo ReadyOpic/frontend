@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { TYPE_LABEL } from '../../utils/highlight.js'
 import '../../styles/components/HighlightedTranscript.scss'
 
-const TYPE_LABEL = { TENSE: '시제', AWKWARD: '어색한 표현' }
 const TIP_WIDTH = 280
 
 /**
- * 내 답변 원문. 시제가 틀린 곳은 빨간색, 어색한 곳은 노란색으로 표시한다.
+ * 내 답변 원문. 시제가 틀린 곳은 빨간색, 단복수가 틀린 곳은 파란색, 어색한 곳은 노란색으로 표시한다.
  * 표시한 곳에 마우스를 올리거나 누르면 고친 표현과 설명이 뜬다. (한 번 더 누르거나 바깥을 누르거나 Esc로 닫는다)
- * highlights: [{ type, start, end, correction, explanation }] 위치 순서. 어색한 문장 안에 시제 오류가 들어 있을 수 있다.
+ * highlights: [{ type, start, end, correction, explanation }] 위치 순서. 어색한 문장 안에 시제나 단복수 오류가 들어 있을 수 있다.
  */
 export default function HighlightedTranscript({ text, highlights = [] }) {
   const boxRef = useRef(null)
@@ -43,7 +43,7 @@ export default function HighlightedTranscript({ text, highlights = [] }) {
   }
 
   const toggle = (index, e) => {
-    e.stopPropagation() // 어색한 문장 안의 시제 오류를 눌렀을 때 바깥 문장까지 눌리지 않게
+    e.stopPropagation() // 어색한 문장 안의 시제나 단복수 오류를 눌렀을 때 바깥 문장까지 눌리지 않게
     setPinned(pinned?.index === index ? null : tipAt(index, e.currentTarget))
   }
 

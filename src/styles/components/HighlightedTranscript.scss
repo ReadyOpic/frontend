@@ -1,4 +1,4 @@
-// 내 답변 원문에 틀린 곳을 색으로 표시 (시제: 빨강, 어색한 표현: 노랑). 색 값은 global.scss에 있다.
+// 내 답변 원문에 틀린 곳을 색으로 표시 (시제: 빨강, 단복수: 파랑, 어색한 표현: 노랑). 색 값은 global.scss에 있다.
 
 .transcript-box { position: relative; }
 
@@ -17,6 +17,12 @@
     text-decoration-color: var(--tense);
     text-decoration-style: wavy;
     text-decoration-thickness: 1px;
+  }
+
+  &.plural {
+    background: var(--plural-soft);
+    text-decoration-color: var(--plural);
+    text-decoration-style: dashed;
   }
 
   &.awkward {
@@ -54,6 +60,7 @@
   font-weight: 600;
 
   &.tense { background: var(--tense-soft); }
+  &.plural { background: var(--plural-soft); }
   &.awkward { background: var(--awkward-soft); }
 }
 
@@ -74,5 +81,6 @@
   border-radius: 3px;
 
   &.tense { background: var(--tense); }
+  &.plural { background: var(--plural); }
   &.awkward { background: var(--awkward); }
 }

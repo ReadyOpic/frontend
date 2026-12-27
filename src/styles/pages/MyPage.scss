@@ -51,3 +51,25 @@
   object-fit: cover;
 }
 .me-name { flex: 1; font-weight: 600; }
+
+// 오답노트로 가는 버튼
+.mistake-link {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  width: 100%;
+  min-height: $touch-size;
+  margin-bottom: 1.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+
+  span { font-size: 0.8125rem; }
+
+  @include tablet { padding: 1rem 1.25rem; }
+}

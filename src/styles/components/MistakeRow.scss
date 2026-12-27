@@ -1,0 +1,72 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 오답노트 목록의 한 줄 (모바일 우선)
+
+// 유형 색 점 (시제: 빨강, 단복수: 파랑, 어색한 표현: 노랑)
+.mistake-dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+
+  &.tense { background: var(--tense); }
+  &.plural { background: var(--plural); }
+  &.awkward { background: var(--awkward); }
+}
+
+.mistake-row + .mistake-row { border-top: 1px solid var(--border); }
+
+.mistake-row-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { background: var(--primary-soft); }
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+}
+
+// 길면 한 줄에서 …으로 줄이고, 펼치면 원래 표현만 전부 보인다
+.mistake-row-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  .open & { white-space: normal; overflow-wrap: anywhere; }
+}
+
+.mistake-row-fix {
+  color: var(--muted);
+
+  .open & { display: none; }
+}
+
+.mistake-row-count { flex: none; color: var(--muted); font-size: 0.8125rem; }
+
+.mistake-row-body {
+  padding: 0 1rem 1rem 2.25rem; // 왼쪽은 원래 표현의 시작 위치에 맞춘다
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+
+  p { margin: 0.375rem 0 0; font-size: 0.9375rem; }
+  p.mistake-row-correction { margin-top: 0; color: var(--primary); font-size: 1.0625rem; font-weight: 700; }
+  p.mistake-row-sentence { color: var(--muted); }
+  p.mistake-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+}
