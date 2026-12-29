@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { deleteUnfinishedExams, getTopics, getUnfinishedExam, startExam } from '../apis/exam.js'
 import Button from '../component/common/Button.jsx'
@@ -19,6 +19,15 @@ export default function HomePage() {
   const [unfinished, setUnfinished] = useState(null) // 중간에 나온 회차 (있으면 이어하기 모달을 띄운다)
   const [topics, setTopics] = useState([])           // 주제별 연습 모드 선택지
   const [selectedTopics, setSelectedTopics] = useState([]) // 고른 주제 code들 (비어 있으면 전체/랜덤)
+
+  const mountedRef = useRef(true)
+
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
 
   useEffect(() => {
     getTopics().then(setTopics).catch(() => {}) // 못 불러와도 전체/랜덤으로는 시작할 수 있다
@@ -48,9 +57,13 @@ export default function HomePage() {
     setCreating(false)
   }
 
+  // 기다리는 동안 다른 화면으로 떠났으면 시험을 만들거나 시험 화면으로 옮기지 않는다.
+  // (이미 만들어진 시험은 다음에 시작을 누르면 이어하기로 나온다)
   const startNew = async () => {
+    if (!mountedRef.current) return
     setCreating(true)
     const exam = await startExam(beginnerMode, selectedTopics)
+    if (!mountedRef.current) return
     navigate('/exam', { state: exam })
   }
 

@@ -73,9 +73,8 @@ export default function FeedbackPage() {
     <div className={`page feedback ${feedback.beginnerMode ? 'beginner' : ''}`}>
       <header className="feedback-header">
         <h2>{feedback.roundNumber}회차 피드백</h2>
-        {feedback.estimatedLevel
-          ? <div className="level">예상 등급 <strong>{feedback.estimatedLevel}</strong></div>
-          : <div className="level">초보자 모드</div>}
+        {feedback.beginnerMode && <div className="level">초보자 모드</div>}
+        {feedback.estimatedLevel && <div className="level">예상 등급 <strong>{feedback.estimatedLevel}</strong></div>}
       </header>
 
       <section className="card">
@@ -108,7 +107,7 @@ export default function FeedbackPage() {
   )
 }
 
-// 종합 피드백을 읽어 줄 문장 (초보자 모드는 등급이 없어서 피드백만 읽는다)
+// 종합 피드백을 읽어 줄 문장 (등급이 없으면 피드백만 읽는다)
 function spokenSummary(feedback) {
   if (!feedback.estimatedLevel) return feedback.overallFeedback
   return `예상 등급은 ${feedback.estimatedLevel} 입니다. ${feedback.overallFeedback}`

@@ -14,14 +14,21 @@ export default function HighlightedTranscript({ text, highlights = [] }) {
   const [hovered, setHovered] = useState(null) // { index, top, left }
   const [pinned, setPinned] = useState(null)
   const tip = hovered ?? pinned
+  const isOpen = tip != null
+
+  // 마우스가 올라가 있어도 닫히게 둘 다 비운다
+  const close = () => {
+    setPinned(null)
+    setHovered(null)
+  }
 
   useEffect(() => {
-    if (!pinned) return
+    if (!isOpen) return
     const onPointerDown = (e) => {
       if (!e.target.closest?.('.hl') || !boxRef.current?.contains(e.target)) setPinned(null)
     }
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setPinned(null)
+      if (e.key === 'Escape') close()
     }
     document.addEventListener('pointerdown', onPointerDown)
     document.addEventListener('keydown', onKeyDown)
@@ -29,7 +36,7 @@ export default function HighlightedTranscript({ text, highlights = [] }) {
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [pinned])
+  }, [isOpen])
 
   if (!text || highlights.length === 0) return <p className="transcript">{text}</p>
 
@@ -44,7 +51,8 @@ export default function HighlightedTranscript({ text, highlights = [] }) {
 
   const toggle = (index, e) => {
     e.stopPropagation() // 어색한 문장 안의 시제나 단복수 오류를 눌렀을 때 바깥 문장까지 눌리지 않게
-    setPinned(pinned?.index === index ? null : tipAt(index, e.currentTarget))
+    if (pinned?.index === index) close()
+    else setPinned(tipAt(index, e.currentTarget))
   }
 
   // 마우스가 올라간 곳 중 가장 안쪽 표시를 고른다. 터치는 누르기(onClick)로만 연다.
