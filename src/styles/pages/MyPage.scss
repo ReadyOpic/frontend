@@ -2,6 +2,9 @@
 
 // 마이페이지: 회차 목록 (모바일 우선)
 
+// 모의고사 / 하루 5문장 탭
+.mypage-tabs { margin-bottom: 1rem; }
+
 .round-list { display: flex; flex-direction: column; gap: 0.625rem; }
 
 .round-btn {

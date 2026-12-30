@@ -3,7 +3,7 @@
 // 시작 화면
 
 .home-hero {
-  margin-top: 18vh;
+  margin-top: 10vh;
   text-align: center;
 
   h1 { font-size: 2.25rem; margin-bottom: 0.75rem; }
@@ -16,10 +16,15 @@
   }
 }
 
-// 초보자 모드 스위치
+// 초보자 모드, 문장연습 스위치
 .mode-toggle {
+  display: grid;
+  gap: 0.5rem;
   margin: 1.5rem auto 0;
   max-width: 28rem;
+
+  // 넓은 화면에서는 나란히 놓아서 주제 칩이 시작 버튼에 가리지 않게 한다
+  @include tablet { grid-template-columns: 1fr 1fr; max-width: 44rem; }
 }
 
 .home .bottom-center {

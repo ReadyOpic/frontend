@@ -1,0 +1,20 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 알아두면 좋은 표현 (모바일 우선)
+
+.expression-list {
+  margin-top: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  @include tablet { padding: 1rem 1.25rem; }
+
+  h4 { margin: 0 0 0.5rem; font-size: 0.8125rem; color: var(--muted); }
+  ul { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
+  strong { margin-right: 0.375rem; color: var(--primary); }
+  p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+}

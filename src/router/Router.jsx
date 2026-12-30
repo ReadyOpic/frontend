@@ -2,6 +2,8 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import RequireAuth from '../component/common/RequireAuth.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import ExamPage from '../pages/ExamPage.jsx'
+import SentencePage from '../pages/SentencePage.jsx'
+import SentenceDetailPage from '../pages/SentenceDetailPage.jsx'
 import FeedbackPage from '../pages/FeedbackPage.jsx'
 import MyPage from '../pages/MyPage.jsx'
 import ExamDetailPage from '../pages/ExamDetailPage.jsx'
@@ -27,6 +29,14 @@ const Router = createBrowserRouter([
   {
     path: '/exam',
     element: <RequireAuth><ExamPage /></RequireAuth>,
+  },
+  {
+    path: '/sentence',
+    element: <RequireAuth><SentencePage /></RequireAuth>,
+  },
+  {
+    path: '/sentence/history',
+    element: <RequireAuth><SentenceDetailPage /></RequireAuth>,
   },
   {
     path: '/feedback',

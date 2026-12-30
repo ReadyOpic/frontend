@@ -1,0 +1,99 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 단어 조각 맞추기 (모바일 우선)
+
+.word-puzzle { margin-top: 1rem; }
+
+.word-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.375rem;
+
+  @include tablet { gap: 0.5rem; }
+}
+
+// 문장 칸: 놓은 조각이 왼쪽부터 붙는다
+.word-answer {
+  display: grid; // 자리만 잡는 줄(ghost)과 실제 조각을 같은 칸에 겹친다
+  padding: 0.5rem;
+  border: 2px dashed var(--track);
+  border-radius: 12px;
+
+  > .word-row { grid-area: 1 / 1; min-width: 0; }
+  &.over { border-color: var(--primary); }
+  &.solved { border: 2px solid var(--success); }
+}
+
+.word-ghost { visibility: hidden; }
+
+.word-puzzle-hint {
+  margin: 0.625rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+  word-break: keep-all;
+}
+
+// 보기: 조각을 가져가도 빈자리를 남겨서 나머지 조각이 움직이지 않는다
+.word-pool { justify-content: center; }
+
+.word-piece {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem; // 폰: 긴 문장도 문장 칸과 보기가 한 화면에 들어가게 조금 작게
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+  cursor: grab;
+  touch-action: none; // 조각을 끄는 동안 화면이 같이 스크롤되지 않게
+  user-select: none;
+  -webkit-user-select: none;
+
+  @include tablet { min-width: 2.75rem; min-height: $touch-size; padding: 0.5rem 0.75rem; }
+
+  &:hover:not(:disabled, .correct, .wrong) { border-color: var(--primary); }
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  &:disabled { cursor: default; }
+
+  &.correct { border-color: var(--success); background: var(--success-soft); }
+  &.wrong { border-color: var(--danger); background: var(--tense-soft); }
+
+  // 가져간 조각의 빈자리
+  &.taken {
+    border: 1px dashed var(--track);
+    background: transparent;
+    color: transparent;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  // 끼워질 자리 표시
+  &.drop-before::before,
+  &.drop-after::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--primary);
+  }
+  &.drop-before::before { left: -6px; }
+  &.drop-after::after { right: -6px; }
+
+  &.dragging {
+    z-index: 10;
+    border-color: var(--primary);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+    cursor: grabbing;
+  }
+}

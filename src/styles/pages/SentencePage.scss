@@ -1,0 +1,58 @@
+@use '../_theme.scss' as *; // 확장자까지 적어서 같은 이름의 .css 파일과 헷갈리지 않게 한다
+
+// 하루 5문장 연습 화면. 진행 표시와 예문 카드는 ExamPage.scss의 클래스를 같이 쓴다 (모바일 우선)
+
+// 폰: 단어 조각이 아래 버튼에 가리지 않게 위쪽 여백을 줄인다
+.page.sentence {
+  @media (max-width: #{$tablet - 1px}) {
+    padding-top: 1rem;
+
+    .exam-top { margin-bottom: 1rem; }
+    .question-card { padding: 1rem 1.25rem; }
+    .question-text { margin: 0.5rem 0 0; font-size: 1.125rem; }
+
+    // 버튼 세 개가 한 줄에 들어가게
+    .bottom-center { flex-wrap: nowrap; gap: 0.5rem; }
+    .bottom-center .btn { padding-inline: 0.25rem; font-size: 1rem; white-space: nowrap; }
+  }
+}
+
+// 조각을 맞춘 뒤 한국어 예문 아래에 보여 주는 정답 문장
+.sentence-english {
+  margin: 0.5rem 0 0;
+  color: var(--primary);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.6;
+
+  @include tablet { font-size: 1.375rem; }
+}
+
+.sentence-listen { scroll-margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+.sentence-analyzing { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.sentence-error { text-align: center; }
+
+// 5문장을 마친 화면
+.sentence-done { margin-bottom: 1.25rem; text-align: center; }
+
+.sentence-list {
+  @include card-box;
+  margin: 0;
+  padding: 0 1.25rem;
+  list-style: none;
+
+  li { display: grid; gap: 0.25rem; padding: 1rem 0; line-height: 1.5; word-break: keep-all; }
+  li + li { border-top: 1px solid var(--border); }
+  span { color: var(--muted); font-size: 0.9375rem; }
+}
+
+// 마이페이지에서 본 연습 상세
+.sentence-detail {
+  .detail-body .question-text { margin-top: 0; }
+  .sentence-english { margin: 0 0 1rem; font-size: 1rem; }
+  .expression-list { margin: 0 0 1rem; }
+  .sentence-listen { justify-content: flex-start; margin: 0 0 1.25rem; }
+
+  // 이미 카드 안이라 피드백의 카드 모양은 뺀다
+  .word-feedback { margin: 0; padding: 1.25rem 0 0; border-width: 1px 0 0; border-radius: 0; }
+}
