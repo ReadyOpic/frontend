@@ -14,6 +14,7 @@ export function useRecorder() {
   const chunksRef = useRef([])
   const timerRef = useRef(null)
   const startingRef = useRef(false) // 마이크 권한을 기다리는 중 (버튼을 두 번 눌러도 한 번만 켠다)
+  const cancelledRef = useRef(false) // 마이크 권한을 기다리는 동안 stop을 불렀는지
   const mountedRef = useRef(true)
 
   const cleanup = useCallback(() => {
@@ -23,12 +24,13 @@ export function useRecorder() {
   }, [])
 
   const start = useCallback(async () => {
+    cancelledRef.current = false // 권한을 기다리는 중에 다시 누르면 취소를 되돌린다
     if (startingRef.current) return
     startingRef.current = true
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      if (!mountedRef.current) {
-        // 권한을 기다리는 동안 화면을 떠났으면 마이크를 바로 끈다
+      if (!mountedRef.current || cancelledRef.current) {
+        // 권한을 기다리는 동안 화면을 떠났거나 다음 문제로 넘어갔으면 마이크를 바로 끈다
         stream.getTracks().forEach((t) => t.stop())
         return
       }
@@ -43,14 +45,16 @@ export function useRecorder() {
       setRecording(true)
     } catch (e) {
       cleanup()
+      if (cancelledRef.current) return // 이미 넘어갔으면 오류도 알리지 않는다
       throw e
     } finally {
       startingRef.current = false
     }
   }, [cleanup])
 
-  /** 녹음을 멈추고 WAV Blob을 돌려준다. 녹음 중이 아니면 null. */
+  /** 녹음을 멈추고 WAV Blob을 돌려준다. 녹음 중이 아니면 null. 마이크 권한을 기다리는 중이면 녹음을 시작하지 않게 취소한다. */
   const stop = useCallback(() => {
+    if (startingRef.current) cancelledRef.current = true
     const recorder = recorderRef.current
     if (!recorder || recorder.state === 'inactive') return Promise.resolve(null)
     return new Promise((resolve, reject) => {

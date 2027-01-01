@@ -115,7 +115,7 @@ export default function SentencePage() {
 
   const goNext = async () => {
     cancel()
-    if (recording) await stop().catch(() => {}) // 녹음 중에 건너뛰면 그 녹음은 버린다
+    await stop().catch(() => {}) // 녹음 중이거나 마이크 권한을 기다리는 중에 건너뛰면 그 녹음은 버린다
     window.scrollTo(0, 0)
     setSolved(null)
     setRecorded(null)

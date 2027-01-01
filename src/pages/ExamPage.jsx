@@ -70,6 +70,7 @@ export default function ExamPage() {
 
   // 다음 문제로 (마지막 문제면 결과 화면으로)
   const goNext = () => {
+    stop().catch(() => {}) // 마이크 권한을 기다리는 중에 건너뛰면 다음 문제에서 녹음이 시작되지 않게 취소한다
     resetAnswer()
     cancel()
     if (isLast) {
